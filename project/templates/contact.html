@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    .contact-header {
+        background: linear-gradient(to right, #007bff, #00c6ff);
+        color: white;
+        padding: 50px 0;
+        text-align: center;
+        margin-bottom: 40px;
+        border-bottom-left-radius: 50% 20%;
+        border-bottom-right-radius: 50% 20%;
+    }
+
+    .contact-card {
+        background: white;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #007bff;
+        box-shadow: none;
+    }
+
+    .info-box {
+        background: #fff;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        margin-bottom: 20px;
+    }
+
+    .info-icon {
+        font-size: 30px;
+        color: #007bff;
+        margin-right: 15px;
+    }
+</style>
+
+<!-- Header -->
+<div class="contact-header">
+    <h1 class="fw-bold">Contact Us</h1>
+    <p>We're here to help — reach out anytime</p>
+</div>
+
+<div class="container mb-5">
+
+    <div class="row">
+
+        <!-- Contact Info -->
+        <div class="col-lg-5">
+            <div class="info-box d-flex align-items-center">
+                <i class="fas fa-map-marker-alt info-icon"></i>
+                <div>
+                    <h5 class="mb-1">Our Location</h5>
+                    <p class="mb-0 text-muted">123 Health Street, Kochi, Kerala</p>
+                </div>
+            </div>
+
+            <div class="info-box d-flex align-items-center">
+                <i class="fas fa-phone info-icon"></i>
+                <div>
+                    <h5 class="mb-1">Phone</h5>
+                    <p class="mb-0 text-muted">+91 9746155440</p>
+                </div>
+            </div>
+
+            <div class="info-box d-flex align-items-center">
+                <i class="fas fa-envelope info-icon"></i>
+                <div>
+                    <h5 class="mb-1">Email</h5>
+                    <p class="mb-0 text-muted">medicare@gmail.com</p>
+                </div>
+            </div>
+
+            <div class="info-box d-flex align-items-center">
+                <i class="fas fa-clock info-icon"></i>
+                <div>
+                    <h5 class="mb-1">Working Hours</h5>
+                    <p class="mb-0 text-muted">Mon–Sat: 6 AM - 10 PM</p>
+                    <p class="mb-0 text-muted">Sunday: Closed</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="col-lg-7">
+            <div class="contact-card">
+                <h4 class="text-primary mb-3">Send us a message</h4>
+
+                <form action="#" method="post">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-control" name="name" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-control" name="email" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Phone Number</label>
+                        <input type="text" class="form-control" name="phone">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Your Message</label>
+                        <textarea class="form-control" name="message" rows="4" required></textarea>
+                    </div>
+
+                    <button class="btn btn-primary w-100 py-2">Send Message</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -19,9 +19,20 @@ from django.urls import path
 from django.conf import settings
 from django.conf.urls.static import static
 from app import views
+
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('main', views.index, name='index')
+    path('', views.index, name='index'), 
+    path('appointment/', views.appointment, name='appointment'),  
+    path('success/', views.success, name='success'),
+    path('login/', views.login, name='login'),
+    path('register/', views.register, name='register'),
+    path('profile/', views.profile, name='profile'),
+    path('logout/', views.logout, name='logout'),
+    path('contact/', views.contact, name='contact'),
+    path('about/', views.about, name='about'),
 ]
+
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)

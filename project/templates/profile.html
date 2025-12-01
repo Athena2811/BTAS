@@ -1,0 +1,71 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    body { background: #f8f9fa; }
+    .profile-card {
+        background: white;
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+    .app-card {
+        background: #fff;
+        border-radius: 10px;
+        padding: 15px;
+        border-left: 5px solid #007bff;
+        margin-bottom: 15px;
+    }
+</style>
+
+<div class="container py-5">
+
+    <!-- Profile Section -->
+    <div class="profile-card mb-4">
+        <h3 class="text-primary">My Profile</h3>
+        <hr>
+
+        <p><strong>Name:</strong> {{ request.user.first_name }}</p>
+        <p><strong>Email:</strong> {{ request.user.email }}</p>
+        <p><strong>Username:</strong> {{ request.user.username }}</p>
+
+        <a href="#" class="btn btn-outline-primary">Edit Profile</a>
+        <a href="{% url 'logout' %}" class="btn btn-danger ms-2">Logout</a>
+    </div>
+
+    <!-- Appointments Section -->
+    <div class="profile-card" id="appointments">
+        <h4 class="text-primary">My Appointments</h4>
+        <hr>
+
+        {% if appointments %}
+            {% for a in appointments %}
+                <div class="app-card">
+                    <h5 class="mb-1">{{ a.full_name }}</h5>
+
+                    <p class="mb-1">
+                        <strong>Type:</strong> {{ a.get_appointment_type_display }}
+                    </p>
+
+                    {% if a.appointment_type == "home" %}
+                        <p class="mb-1"><strong>Address:</strong> {{ a.address }}</p>
+                    {% else %}
+                        <p class="mb-1"><strong>Clinic:</strong> {{ a.clinic_branch }}</p>
+                    {% endif %}
+
+                    <p class="mb-1"><strong>Date:</strong> {{ a.date }}</p>
+                    <p class="mb-1"><strong>Time:</strong> {{ a.time }}</p>
+                    <small class="text-muted">Booked on {{ a.created_at }}</small>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="text-muted">No appointments yet.</p>
+        {% endif %}
+    </div>
+
+</div>
+
+{% endblock %}

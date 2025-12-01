@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    .about-header {
+        background: linear-gradient(to right, #007bff, #00c6ff);
+        color: white;
+        padding: 60px 0;
+        text-align: center;
+        border-bottom-left-radius: 50% 20%;
+        border-bottom-right-radius: 50% 20%;
+        margin-bottom: 40px;
+    }
+
+    .about-card {
+        background: white;
+        border-radius: 12px;
+        padding: 40px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        margin-bottom: 40px;
+    }
+
+    .feature-box {
+        background: #fff;
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.08);
+        margin-bottom: 20px;
+        transition: all 0.3s ease;
+    }
+
+    .feature-box:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+    .feature-icon {
+        font-size: 40px;
+        color: #007bff;
+        margin-bottom: 10px;
+    }
+
+    .section-title {
+        font-weight: 700;
+        color: #007bff;
+        margin-bottom: 20px;
+    }
+</style>
+
+<!-- HEADER -->
+<div class="about-header">
+    <h1 class="fw-bold">About Medicare</h1>
+    <p>Your trusted partner in diagnostics and home testing.</p>
+</div>
+
+<div class="container">
+
+    <!-- About Card -->
+    <div class="about-card text-center">
+        <h3 class="section-title">Who We Are</h3>
+        <p class="text-muted mx-auto" style="max-width: 750px;">
+            Medicare is a trusted name in blood testing and diagnostics. We provide accurate, timely, 
+            and affordable lab services to help you stay informed about your health. 
+            Our certified professionals use advanced diagnostic tools to ensure that every test 
+            is handled with the highest level of precision and care.
+        </p>
+    </div>
+
+    <!-- Features -->
+    <div class="row">
+
+        <div class="col-md-4">
+            <div class="feature-box text-center">
+                <i class="fas fa-user-nurse feature-icon"></i>
+                <h5 class="fw-bold">Certified Lab Technicians</h5>
+                <p class="text-muted">Our team is highly trained to ensure safe and reliable sample collection.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-box text-center">
+                <i class="fas fa-microscope feature-icon"></i>
+                <h5 class="fw-bold">Modern Diagnostic Tools</h5>
+                <p class="text-muted">We use advanced lab equipment to deliver accurate results every time.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-box text-center">
+                <i class="fas fa-file-medical-alt feature-icon"></i>
+                <h5 class="fw-bold">Fast & Reliable Reports</h5>
+                <p class="text-muted">Get your test results quickly through email or WhatsApp.</p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

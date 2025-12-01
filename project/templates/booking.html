@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Appointment</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+    .booking-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      padding: 2rem;
+      margin-top: 2rem;
+    }
+    .curve-header {
+      background: linear-gradient(to right, #007bff, #00c6ff);
+      color: white;
+      padding: 2rem;
+      border-bottom-left-radius: 50% 20%;
+      border-bottom-right-radius: 50% 20%;
+      text-align: center;
+    }
+    .form-control:focus, .form-select:focus {
+      box-shadow: none;
+      border-color: #007bff;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="curve-header">
+    <h1>Book Your Appointment</h1>
+    <p>Select Home Visit or Clinic Consultation</p>
+  </div>
+
+  <div class="container">
+    <div class="booking-card">
+      <form action="{% url 'appointment' %}" method="post">
+        {% csrf_token %}
+
+        <!-- Booking Type -->
+        <div class="mb-3">
+          <label class="form-label">Select Appointment Type</label>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="type" id="homeVisit" value="home" required>
+            <label class="form-check-label" for="homeVisit">Home Visit</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="type" id="clinicVisit" value="clinic">
+            <label class="form-check-label" for="clinicVisit">Clinic Visit</label>
+          </div>
+        </div>
+
+        <!-- Full Name -->
+        <div class="mb-3">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-control" name="full_name" required>
+        </div>
+
+        <!-- Phone -->
+        <div class="mb-3">
+          <label class="form-label">Phone Number</label>
+          <input type="tel" class="form-control" name="phone" required>
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-control" name="email">
+        </div>
+
+        <!-- Address (Only for Home Visit) -->
+        <div class="mb-3" id="addressSection" style="display:none;">
+          <label class="form-label">Home Address</label>
+          <textarea class="form-control" name="address" rows="3"></textarea>
+        </div>
+
+        <!-- Clinic Branch (Only for Clinic Visit) -->
+        <div class="mb-3" id="clinicSection" style="display:none;">
+          <label class="form-label">Select Clinic Branch</label>
+          <select class="form-select" name="clinic">
+            <option selected disabled>Choose a branch</option>
+            <option>Main Branch</option>
+            <option>City Center Clinic</option>
+            <option>Northside Clinic</option>
+          </select>
+        </div>
+
+        <!-- Date -->
+        <div class="mb-3">
+          <label class="form-label">Preferred Date</label>
+          <input type="date" class="form-control" name="date" required>
+        </div>
+
+        <!-- Time Slot -->
+        <div class="mb-3">
+          <label class="form-label">Preferred Time Slot</label>
+          <select class="form-select" name="time" required>
+            <option disabled selected>Select time</option>
+            <option>8 AM - 11 AM</option>
+            <option>12 PM - 3 PM</option>
+            <option>4 PM - 7 PM</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Confirm Appointment</button>
+      </form>
+    </div>
+  </div>
+
+<script>
+  document.getElementById('homeVisit').addEventListener('change', function() {
+    document.getElementById('addressSection').style.display = 'block';
+    document.getElementById('clinicSection').style.display = 'none';
+  });
+
+  document.getElementById('clinicVisit').addEventListener('change', function() {
+    document.getElementById('clinicSection').style.display = 'block';
+    document.getElementById('addressSection').style.display = 'none';
+  });
+</script>
+
+</body>
+</html>
